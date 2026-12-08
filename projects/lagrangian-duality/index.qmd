@@ -22,6 +22,10 @@ format:
     code-copy: false
 ---
 
+## 0 Intro to the intro
+
+This report was written as the final project for the graduate numerical optimization class (MAT258) at UC Davis. It is meant to be accessible to fellow students in the class.
+
 ## 1 Intro
 
 The Lagrangian dual problem is very interesting and useful, but defined very abstractly. What does it look like?
