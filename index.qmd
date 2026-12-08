@@ -22,7 +22,7 @@ listing:
 
 #### Hello,
 
-I'm a master's student in Applied Mathematics at UC Davis graduating in 2027. I also have a bachelor's in Statistics from Cal Poly SLO.
+I'm a master's student in Applied Math at UC Davis graduating in 2027. I recieved my bachelor's in Statistics from Cal Poly SLO.
 
 ## Projects
 
