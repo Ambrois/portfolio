@@ -2,7 +2,7 @@
 title: "Statistical Consulting Senior Projects"
 date: 5/1/2025
 description: "A collection of applied statistical case studies."
-categories: ["statistics"]
+categories: ["Math, Stats & ML"]
 image: consulting-thumbnail.png
 ---
 

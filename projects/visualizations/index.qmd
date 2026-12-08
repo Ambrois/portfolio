@@ -2,7 +2,7 @@
 title: "Past Data Visualizations"
 date: 5/10/2025
 description: "A collection of miscellaneous R GGPlot plots."
-categories: ["statistics"]
+categories: ["Math, Stats & ML"]
 format:
   html:
     theme: cosmo

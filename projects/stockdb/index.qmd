@@ -2,7 +2,7 @@
 title: "Stock Database"
 date: 2026-05-20
 description: "Python, PostgreSQL, TimescaleDB, and R Shiny pipeline for collecting and visualizing minutely stock market data."
-categories: ["data"]
+categories: ["Software"]
 image: candles.png
 format:
   html:
