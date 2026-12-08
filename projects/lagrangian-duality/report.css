@@ -1,0 +1,217 @@
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("fonts/lmroman10-regular.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("fonts/lmroman10-bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("fonts/lmroman10-italic.otf") format("opentype");
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Title";
+  src: url("fonts/lmroman17-regular.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Mono";
+  src: url("fonts/lmmono10-regular.otf") format("opentype");
+  font-display: swap;
+}
+
+body.latex-report {
+  --light-bg: white;
+  --theme-font: "Latin Modern Roman", "Times New Roman", serif;
+  --font-code: "Latin Modern Mono", monospace;
+  --font-size-scale: 1;
+  --reading-width: none;
+  color: #171717;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.latex-report #quarto-content {
+  display: block;
+  padding-inline: 1.25rem;
+}
+
+.latex-report #quarto-document-content {
+  width: min(100%, 46rem);
+  margin: 2.6rem auto 3.5rem;
+  min-width: 0;
+}
+
+.latex-report #title-block-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.latex-report #title-block-header .title {
+  display: block !important;
+  font-family: "Latin Modern Title", var(--theme-font);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.latex-report #quarto-header .quarto-secondary-nav {
+  display: block;
+}
+
+.latex-report .quarto-secondary-nav-title {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .latex-report #quarto-sidebar.collapse:not(.show) {
+    display: none;
+  }
+
+  .latex-report #quarto-sidebar {
+    position: fixed;
+    inset: 3rem auto 0 0;
+    width: min(18rem, 90vw);
+    min-height: 0;
+    padding-inline: 1rem;
+    z-index: 1055;
+  }
+}
+
+.latex-report #title-block-header.quarto-title-block .quarto-title-meta {
+  display: block;
+  font-size: 1.15rem;
+}
+
+.latex-report #title-block-header .quarto-title-meta-contents p {
+  text-align: center;
+}
+
+.latex-report .quarto-title-meta-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.latex-report #TOC {
+  display: block;
+  margin: 0 0 2.5rem;
+}
+
+.latex-report #TOC ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.latex-report #TOC li ul {
+  padding-left: 1.5rem;
+}
+
+.latex-report #TOC a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.latex-report #TOC a:hover,
+.latex-report #TOC a:focus-visible {
+  text-decoration: underline;
+}
+
+.latex-report #quarto-document-content :is(h2, h3, h4) {
+  border: 0;
+  margin: 1.45em 0 0.45em;
+  padding: 0;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.latex-report #quarto-document-content h2 { font-size: 1.4em; }
+.latex-report #quarto-document-content h3 { font-size: 1.17em; }
+.latex-report #quarto-document-content h4 { font-size: 1em; }
+
+.latex-report #quarto-document-content p {
+  margin-bottom: 0.65em;
+}
+
+.latex-report blockquote {
+  border: 0;
+  color: inherit;
+  padding: 0;
+  margin: 0.8em 2em;
+}
+
+.latex-report .quarto-figure {
+  margin-block: 1.1em;
+}
+
+.latex-report .figure {
+  width: 100%;
+  margin: 0;
+}
+
+.latex-report .figure-img {
+  max-height: 21rem;
+  object-fit: contain;
+}
+
+.latex-report figcaption {
+  color: inherit;
+  text-align: left;
+  font-size: 0.9em;
+}
+
+.latex-report .iteration-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.latex-report .math.display {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.latex-report pre.sourceCode {
+  background-color: transparent;
+  font-size: 0.9em;
+}
+
+.latex-report pre.sourceCode code span {
+  color: inherit;
+}
+
+@media (max-width: 560px) {
+  .latex-report #quarto-document-content {
+    margin-top: 1.5rem;
+  }
+
+  .latex-report .iteration-figures {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media print {
+  .latex-report #quarto-document-content {
+    width: 100%;
+    margin: 0;
+  }
+
+  .latex-report figure {
+    break-inside: avoid;
+  }
+}

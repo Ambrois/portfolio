@@ -13,6 +13,8 @@ website:
       - text: "Projects"
         href: index.qmd
         contents:
+          - text: "Visualizing Lagrangian Duality"
+            href: projects/lagrangian-duality/index.qmd
           - text: "Stock Database"
             href: projects/stockdb/index.qmd
           - text: "Black Hole Simulation"
