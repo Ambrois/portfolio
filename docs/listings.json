@@ -6,6 +6,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/projects/lagrangian-duality/index.html",
       "/projects/stockdb/index.html",
       "/projects/blackholesim/index.html",
       "/projects/bayesian/index.html",

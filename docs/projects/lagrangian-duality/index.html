@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Matthew Huang">
+<meta name="dcterms.date" content="2026-12-06">
+<meta name="description" content="A geometric study of the Lagrangian dual problem in constrained optimization.">
+
+<title>Visualizing the Lagrangian Dual Problem</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-aabeb35b1f667384640c3780d79ed556.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="report.css">
+</head>
+
+<body class="nav-sidebar floating latex-report quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Visualizing the Lagrangian Dual Problem</h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Projects</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/lagrangian-duality/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Visualizing Lagrangian Duality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/stockdb/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stock Database</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/blackholesim/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Black Hole Simulation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/bayesian/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bayesian Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/visualizations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Past Data Visualizations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../projects/senior_consulting/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistical Consulting</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/senior_consulting/ibaby.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IBaby</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/senior_consulting/sustainability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sustainability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/senior_consulting/mobility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mobility</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../projects/ml_experiments/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ML Experiments</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/ml_experiments/skincancer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Skin Cancer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/ml_experiments/tunedlens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tuned Lens</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">Visualizing the Lagrangian Dual Problem</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Math, Stats &amp; ML</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    A geometric study of the Lagrangian dual problem in constrained optimization.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Matthew Huang </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 6, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+<nav id="TOC" role="doc-toc">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#intro" id="toc-intro">1 Intro</a></li>
+  <li><a href="#review-and-analysis-of-the-lagrangian-dual-problem" id="toc-review-and-analysis-of-the-lagrangian-dual-problem">2 Review and analysis of the (Lagrangian) dual problem</a></li>
+  <li><a href="#visualization-of-the-lagrangian-dual-problem" id="toc-visualization-of-the-lagrangian-dual-problem">3 Visualization of the Lagrangian dual problem</a>
+  <ul>
+  <li><a href="#x-mathbbr-and-y-mathbbr" id="toc-x-mathbbr-and-y-mathbbr">3.1 <span class="math inline">\(X= \mathbb{R}\)</span>, and <span class="math inline">\(Y = \mathbb{R}\)</span></a></li>
+  <li><a href="#example-of-projecting-the-lagrangian-in-x-y-mathbbr2" id="toc-example-of-projecting-the-lagrangian-in-x-y-mathbbr2">3.2 Example of projecting the Lagrangian in <span class="math inline">\(X =Y = \mathbb{R}^{2}\)</span></a></li>
+  <li><a href="#springy-surfaces-interpretation-for-ymathbbrm" id="toc-springy-surfaces-interpretation-for-ymathbbrm">3.3 Springy Surfaces Interpretation for <span class="math inline">\(Y=\mathbb{R}^m\)</span></a></li>
+  <li><a href="#numerical-experiments" id="toc-numerical-experiments">3.4 Numerical Experiments</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion">4 Conclusion</a></li>
+  <li><a href="#a-numerical-experiment-code" id="toc-a-numerical-experiment-code">A Numerical experiment code</a></li>
+  </ul>
+</nav>
+<section id="intro" class="level2">
+<h2 data-anchor-id="intro">1 Intro</h2>
+<p>The Lagrangian dual problem is very interesting and useful, but defined very abstractly. What does it look like?</p>
+<p>We start by looking at an example where we can draw the Lagrangian as a surface in three dimensions and visualize the primal and dual problems as projections of that surface.</p>
+<p>Then we introduce a different geometric interpretation that generalizes better to multiple constraints. In this picture, solving the dual problem means finding a constraint surface that can be pushed up the farthest while staying below the objective.</p>
+<p>Finally, we run projected subgradient ascent on an example to solve the dual problem and observe how iterates move using the geometric interpretations introduced.</p>
+</section>
+<section id="review-and-analysis-of-the-lagrangian-dual-problem" class="level2">
+<h2 data-anchor-id="review-and-analysis-of-the-lagrangian-dual-problem">2 Review and analysis of the (Lagrangian) dual problem</h2>
+<p>We consider minimization with inequality constraints on the decision space <span class="math inline">\(X=\mathbb{R}^{n}\)</span> and constraint space <span class="math inline">\(Y=\mathbb{R}^{m}\)</span>. We’ll use the infimum to keep the analysis general. It equals the minimum whenever the minimum is attained.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\inf_{x \in \Omega } f(x) &amp;\qquad \text{w/ }\ \Omega :=\{ x \in X | g(x)\leq 0 \}
+\end{aligned}
+\]</span></p>
+<p>We can also create an equivalent problem using the Lagrangian,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\inf_{x \in \Omega } f(x) = \inf_{x \in X} \sup_{\lambda \in Y,\ \lambda \geq0} \big[f(x) + \lambda ^{T}g(x)\big].
+\end{aligned}
+\]</span></p>
+<p>Here is why it’s equivalent: If <span class="math inline">\(x\in\Omega\)</span>, then <span class="math inline">\(\sup_{\lambda\geq 0}\lambda^\top g(x)=0\)</span> by taking <span class="math inline">\(\lambda=0\)</span>. If <span class="math inline">\(x \notin \Omega\)</span>, sending the multiplier of any violated constraint to <span class="math inline">\(+\infty\)</span> makes the supremum <span class="math inline">\(+\infty\)</span>. So the outer infimum reduces to <span class="math inline">\(\inf_{x\in\Omega}f(x)\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-2-1-primal-minimax-equivalence.svg" class="img-fluid figure-img" alt="The constrained quadratic and its equivalent minimax objective"></p>
+<figcaption><strong>Figure 2.1. Primal equivalence.</strong> Both formulations attain their minimum at <span class="math inline">\(x=1\)</span>.</figcaption>
+</figure>
+</div>
+<p>Now, if we flip the inf and sup, we get the max–min problem, known as the Lagrangian dual problem.</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp; \inf_{x \in X} \sup_{\lambda \geq 0} \big[f(x) + \lambda ^{T}g(x)\big] \qquad \qquad \longleftarrow \text{call this } \ p_{*}  \\
+&amp; \quad \downarrow\text{flip} \\
+&amp; \sup_{\lambda \geq 0} \inf_{x \in X} \big[f(x) + \lambda ^{T}g(x)\big] \qquad \qquad \longleftarrow \text{ call this }\ q_{*}
+\end{aligned}
+\]</span></p>
+<p>The dual problem is useful because of <em>weak duality</em>, which means that the solution to the dual problem <span class="math inline">\(q_{*}\)</span> is always less than or equal to the solution of the primal problem <span class="math inline">\(p_{*}\)</span>.</p>
+<p>Here is a proof:</p>
+<p><span class="math display">\[
+\begin{aligned}
+q_{*} &amp;= \sup_{\lambda \geq 0} \inf_{x \in X} \big[f(x) + \lambda ^{T}g(x)\big] \\
+&amp;\leq \sup_{\lambda \geq 0} \inf_{x \in \Omega } \big[f(x) + \lambda ^{T}g(x)\big] \\
+\quad &amp;\leq \sup_{\lambda \geq 0} \inf_{x \in \Omega } f(x) \qquad \text{because }x \in \Omega  \implies \lambda ^{T}g(x)\leq 0 \\
+&amp;= \inf_{x \in \Omega } f(x)  \qquad \text{because the }\lambda \text{ is no longer present}\\
+&amp;= p_{*}.
+\end{aligned}
+\]</span></p>
+<p>Another interesting way to show this:</p>
+<p><span class="math display">\[
+\begin{aligned}
+q_{*} &amp;= \sup_{\lambda  \geq 0} \inf_{x \in X} \mathcal{L}(x,\lambda ) \\
+&amp;\leq \sup_{\lambda  \geq 0} \inf_{x \in X}  \sup_{\mu \geq 0} \mathcal{L}(x,\mu ) \qquad \text{because }\inf_{x} \mathcal{L}(x,\lambda ) \leq \inf_{x} \sup_{\mu } \mathcal{L}(x,\mu )  \\
+&amp;= \inf_{x \in X} \sup_{\mu \geq 0} \mathcal{L}(x,\mu ) \qquad \text{because }\lambda \text{ is dropped} \\
+&amp;= p_{*}.
+\end{aligned}
+\]</span></p>
+</section>
+<section id="visualization-of-the-lagrangian-dual-problem" class="level2">
+<h2 data-anchor-id="visualization-of-the-lagrangian-dual-problem">3 Visualization of the Lagrangian dual problem</h2>
+<p>This section will be focused on attempting to visualize the Lagrangian dual problem. We can only really visualize 3 dimensions, so we branch into sections with different dimensionalities of problem, which can be visualized in different ways, with interpretation becoming more hand-wavey with increasing dimensionality.</p>
+<p>Then we end with a numerical experiment visualizing the dual optimization done by the subgradient method.</p>
+<section id="x-mathbbr-and-y-mathbbr" class="level3">
+<h3 data-anchor-id="x-mathbbr-and-y-mathbbr">3.1 <span class="math inline">\(X= \mathbb{R}\)</span>, and <span class="math inline">\(Y = \mathbb{R}\)</span></h3>
+<p>Consider the problem with <span class="math inline">\(f: \mathbb{R} \to \mathbb{R}, \quad g: \mathbb{R} \to \mathbb{R}\)</span>.</p>
+<p>As an example, use the objective <span class="math inline">\(f(x)=x^2\)</span> from the earlier example and use the piecewise-linear constraint</p>
+<p><span class="math display">\[
+g(x)=
+\begin{cases}
+1-x,&amp;x\leq 1,\\
+3(1-x),&amp;x&gt;1.
+\end{cases}
+\]</span></p>
+<p>The feasible set is <span class="math inline">\([1,\infty)\)</span>, so <span class="math inline">\(p_*=1\)</span> at <span class="math inline">\(x=1\)</span>, just like the plots above. However, <span class="math inline">\(g(x)\)</span> is constructed such that there is a positive duality gap of <span class="math inline">\(p_*-q_* = \frac{1}{4}\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-1-1-piecewise-constraint.svg" class="img-fluid figure-img" alt="The quadratic objective and piecewise-linear constraint on the same axes"></p>
+<figcaption><strong>Figure 3.1.1. Objective and constraint.</strong> Shading marks the feasible region and the dot marks its objective minimum.</figcaption>
+</figure>
+</div>
+<p>Because of the low dimensionality of this section, we are fortunate enough to be able to visualize the Lagrangian <span class="math inline">\(\mathcal{L}: \mathbb{R} \times \mathbb{R} \to \mathbb{R}\)</span> in 3 dimensions.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="lagrangian-surface.svg" class="img-fluid figure-img" alt="Three-dimensional Lagrangian surface for the piecewise-linear constraint"></p>
+<figcaption><strong>Figure 3.1.2. Lagrangian surface.</strong> The height is <span class="math inline">\(\mathcal L(x,\lambda)=x^2+\lambda g(x)\)</span>, shown for <span class="math inline">\(-1\leq x\leq3\)</span> and <span class="math inline">\(0\leq\lambda\leq2\)</span>. At <span class="math inline">\(\lambda=0\)</span>, the height is <span class="math inline">\(x^2\)</span>.</figcaption>
+</figure>
+</div>
+<p>Let’s look at the primal problem on this curve:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\inf_{x \in \Omega } f(x) = \inf_{x \in X} \sup_{\lambda \in Y_{\geq 0}} \mathcal{L}(x,\lambda ).
+\end{aligned}
+\]</span></p>
+<p>First, we’ll recolor the Lagrangian surface suggestively.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-1-3-multiplier-surface.svg" class="img-fluid figure-img" alt="Three-dimensional Lagrangian surface colored by the multiplier"></p>
+<figcaption><strong>Figure 3.1.3. Lagrangian surface colored by <span class="math inline">\(\lambda\)</span>.</strong></figcaption>
+</figure>
+</div>
+<p>Look along the <span class="math inline">\(\lambda\)</span>-axis so that the projection shows <span class="math inline">\(x\)</span> horizontally and the Lagrangian vertically.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-1-4-primal-projection.svg" class="img-fluid figure-img" alt="Primal projection of the Lagrangian onto the decision-height plane"></p>
+<figcaption><strong>Figure 3.1.4. Primal projection.</strong> Color marks the multiplier <span class="math inline">\(\lambda\)</span> over <span class="math inline">\(0\leq\lambda\leq2\)</span>. At <span class="math inline">\(x=1\)</span>, <span class="math inline">\(\mathcal{L}(1,\lambda )=1\)</span>. For <span class="math inline">\(x\geq1\)</span>, the blue curve gives the upper envelope <span class="math inline">\(\sup_{\lambda\geq0}\mathcal L(x,\lambda)=x^2\)</span>, attained at <span class="math inline">\(\lambda=0\)</span>. For <span class="math inline">\(x&lt;1\)</span>, the heights continue upward without bound as <span class="math inline">\(\lambda\)</span> increases. The dot marks the minimum of the upper envelope, <span class="math inline">\(p_*=1\)</span> at <span class="math inline">\(x=1\)</span>.</figcaption>
+</figure>
+</div>
+<p>Now let’s see the dual problem:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sup_{\lambda \in Y_{\geq 0}} \inf_{x \in X} \mathcal{L}(x,\lambda ).
+\end{aligned}
+\]</span></p>
+<p>Again, we recolor the Lagrangian suggestively.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-1-5-decision-surface.svg" class="img-fluid figure-img" alt="Three-dimensional Lagrangian surface colored by the decision variable"></p>
+<figcaption><strong>Figure 3.1.5. Lagrangian surface colored by <span class="math inline">\(x\)</span>.</strong></figcaption>
+</figure>
+</div>
+<p>Look along the <span class="math inline">\(x\)</span>-axis so that the projection shows <span class="math inline">\(\lambda\)</span> horizontally and the Lagrangian vertically.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-1-6-dual-projection.svg" class="img-fluid figure-img" alt="Dual projection of the Lagrangian onto the multiplier-height plane"></p>
+<figcaption><strong>Figure 3.1.6. Dual projection.</strong> Each thin line shows <span class="math inline">\(\mathcal L(x,\lambda)\)</span> for a fixed <span class="math inline">\(x\)</span>, colored as in Figure 3.1.5. The dark orange curve is the lower envelope <span class="math inline">\(q(\lambda)=\displaystyle  \inf_{x\in\mathbb R}\mathcal L(x,\lambda)\)</span>. The dot marks its maximum <span class="math inline">\(q_*=\tfrac34\)</span> at <span class="math inline">\(\lambda=1\)</span>.</figcaption>
+</figure>
+</div>
+<blockquote class="blockquote">
+<p><strong>Fun Fact!</strong> Since the Lagrangian <span class="math inline">\(\mathcal{L}(x,\lambda )= f(x) + \lambda ^{T}g(x)\)</span> is affine in <span class="math inline">\(\lambda\)</span>, the projection in this direction is made up of many lines (or hyperplanes for <span class="math inline">\(m&gt;1\)</span>). This makes the lower envelope <span class="math inline">\(q(\lambda ) = \inf_{x \in X}\mathcal{L}(x,\lambda )\)</span> concave, so the dual problem is concave.</p>
+</blockquote>
+<p>We can also see why weak duality holds. <span class="math inline">\(p_{*} = \mathcal{L}(x_{*},0)\)</span> corresponds to the line of <span class="math inline">\(x_{*}\)</span> at <span class="math inline">\(\lambda =0\)</span>. Because <span class="math inline">\(x_{*}\)</span> is feasible, <span class="math inline">\(g(x_{*})\leq 0\)</span>, meaning the line is horizontal or slopes downward. So the height of the line is at or below <span class="math inline">\(p_{*}\)</span> for the entire Lagrangian surface over <span class="math inline">\(\lambda \geq 0\)</span>. And since <span class="math inline">\(q(\lambda )\)</span> is the lower envelope of all lines, <span class="math inline">\(\sup_{\lambda \geq 0} q(\lambda ) \leq p_{*}\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-1-7-duality-gap.svg" class="img-fluid figure-img" alt="Close-up of the duality gap at the optimal multiplier"></p>
+<figcaption><strong>Figure 3.1.7. Weak duality in the dual projection.</strong> The dashed line comes from fixing <span class="math inline">\(x_*=1\)</span>. Since <span class="math inline">\(g(1)=0\)</span>, its height is <span class="math inline">\(\mathcal L(1,\lambda)=f(1)=p_*=1\)</span> for every <span class="math inline">\(\lambda\geq0\)</span>. The lower envelope lies below this line because it takes the infimum over all <span class="math inline">\(x\)</span>. At <span class="math inline">\(\lambda=1\)</span>, the vertical segment shows the duality gap.</figcaption>
+</figure>
+</div>
+</section>
+<section id="example-of-projecting-the-lagrangian-in-x-y-mathbbr2" class="level3">
+<h3 data-anchor-id="example-of-projecting-the-lagrangian-in-x-y-mathbbr2">3.2 Example of projecting the Lagrangian in <span class="math inline">\(X =Y = \mathbb{R}^{2}\)</span></h3>
+<p>Take <span class="math inline">\(f(x)=x_1^2+x_2^2\)</span> with the constraints</p>
+<p><span class="math display">\[
+g_1(x)=
+\begin{cases}
+1-x_1,&amp;x_1\leq1,\\
+3(1-x_1),&amp;x_1&gt;1,
+\end{cases}
+\qquad
+g_2(x)=(x_2-1)(x_2-2).
+\]</span></p>
+<p>The first constraint is the one from Section 3.1. The second is quadratic and restricts <span class="math inline">\(x_2\)</span> to <span class="math inline">\([1,2]\)</span>. The feasible set is <span class="math inline">\([1,\infty)\times[1,2]\)</span>, where <span class="math inline">\(x_*=(1,1)\)</span> and <span class="math inline">\(p_*=2\)</span>. This problem also has a duality gap of <span class="math inline">\(p_*-q_*=\tfrac14\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-2-1-objective-and-feasible-region.svg" class="img-fluid figure-img" alt="Quadratic objective surface with the feasible part highlighted"></p>
+<figcaption><strong>Figure 3.2.1. Objective and feasible region.</strong> The surface shows <span class="math inline">\(f(x_1,x_2)=x_1^2+x_2^2\)</span>. The blue patch lies over the visible part of the feasible strip <span class="math inline">\(x_1\geq1\)</span>, <span class="math inline">\(1\leq x_2\leq2\)</span>. Its lowest point is <span class="math inline">\((1,1,2)\)</span>.</figcaption>
+</figure>
+</div>
+<p>The graph of the Lagrangian has five coordinates. We project it onto <span class="math inline">\((\lambda_1,\lambda_2)\)</span> and the Lagrangian height. Each fixed <span class="math inline">\(x\)</span> gives a plane. The dual function <span class="math inline">\(q(\lambda)=\inf_x\mathcal L(x,\lambda)\)</span> is their lower envelope.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-2-2-dual-projection.svg" class="img-fluid figure-img" alt="Lower envelope of the Lagrangian over the two multipliers"></p>
+<figcaption><strong>Figure 3.2.2. Dual projection.</strong> The horizontal coordinates are <span class="math inline">\(\lambda_1,\lambda_2\)</span> and the surface height is <span class="math inline">\(q(\lambda_1,\lambda_2)\)</span>. The dot marks the peak at <span class="math inline">\((1,2,\tfrac74)\)</span>. The translucent planes are <span class="math inline">\(\mathcal L(x,\lambda)\)</span> for <span class="math inline">\(x=(\tfrac12,1)\)</span> and <span class="math inline">\(x=(\tfrac32,1)\)</span>.</figcaption>
+</figure>
+</div>
+</section>
+<section id="springy-surfaces-interpretation-for-ymathbbrm" class="level3">
+<h3 data-anchor-id="springy-surfaces-interpretation-for-ymathbbrm">3.3 Springy Surfaces Interpretation for <span class="math inline">\(Y=\mathbb{R}^m\)</span></h3>
+<p>Consider <span class="math inline">\(f: \mathbb{R} \to \mathbb{R}, \quad g: \mathbb{R} \to \mathbb{R}^{m}\)</span></p>
+<p>This interpretation was developed in an attempt to visualize the dual function entirely in <span class="math inline">\(X\)</span>-space, so it could better generalize to higher dimensionality.</p>
+<p>Another interpretation of the dual problem is that it finds two surfaces over <span class="math inline">\(X\)</span> where one can be pushed upward the furthest. The surfaces are <span class="math inline">\(S_{\lambda }(x)=  - \lambda ^{T}g(x)\)</span> and <span class="math inline">\(B_{\lambda }(x) = S_{\lambda }(x) + q(\lambda )\)</span>, for <span class="math inline">\(\lambda \geq 0\)</span>. They are the same surface, one with a vertical shift of <span class="math inline">\(q(\lambda )\)</span>.</p>
+<p><span class="math inline">\(S_{\lambda }\)</span> can be interpreted as a linear combination of the negative constraint functions with nonnegative weights <span class="math inline">\(\lambda\)</span>.</p>
+<p>Note that the Lagrangian <span class="math inline">\(\mathcal{L}(x,\lambda ) = f(x) + \lambda ^{T}g(x) = f(x) - S_{\lambda }(x)\)</span> is the signed vertical gap between <span class="math inline">\(f\)</span> and <span class="math inline">\(S_{\lambda }\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{So }\ B_{\lambda }(x) &amp;= S_{\lambda }(x) + q(\lambda ) \\
+&amp;= S_{\lambda }(x) + \inf_{u\in X}\mathcal{L}(u,\lambda ) \\
+&amp;= S_{\lambda }(x) + \inf_{u\in X}\big[f(u)-S_{\lambda }(u)\big] \\
+&amp;\leq S_{\lambda }(x)+f(x)-S_{\lambda }(x) \qquad \text{by taking }u=x\\
+&amp;= f(x).
+\end{aligned}
+\]</span></p>
+<p>When <span class="math inline">\(q(\lambda )\)</span> is finite, <span class="math inline">\(B_{\lambda }\)</span> is the highest vertical translate of <span class="math inline">\(S_{\lambda }\)</span> that stays below <span class="math inline">\(f\)</span>. The shift is <span class="math inline">\(q(\lambda )\)</span>.</p>
+<p>The dual problem is</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sup_{\lambda \geq 0} \inf_{x \in X} \mathcal{L}(x,\lambda ) = \sup_{\lambda \geq 0} q(\lambda ),
+\end{aligned}
+\]</span></p>
+<p>which can be interpreted as parameterizing the surface <span class="math inline">\(S_{\lambda }\)</span> such that it can be shifted upwards the most. I imagine <span class="math inline">\(S_{\lambda }\)</span> as a fixed surface, and <span class="math inline">\(B_{\lambda }\)</span> can move vertically with springs pushing it upwards from <span class="math inline">\(S_{\lambda }\)</span>.</p>
+<section id="example-1" class="level4">
+<h4 data-anchor-id="example-1">Example 1</h4>
+<p>Let’s return to the <span class="math inline">\(X=Y=\mathbb{R}\)</span> example: <span class="math inline">\(f(x)=x^2\)</span>, <span class="math inline">\(\displaystyle  g(x)= \begin{cases} 1-x,&amp;x\leq 1\\ 3(1-x),&amp;x&gt;1 \end{cases}\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-1-1-piecewise-constraint.svg" class="img-fluid figure-img" alt="The quadratic objective and piecewise-linear constraint on the same axes"></p>
+<figcaption><strong>Figure 3.1.1. (Repeated) Objective and constraint.</strong> Shading marks the feasible region and the dot marks its objective minimum.</figcaption>
+</figure>
+</div>
+<p>Now let’s try a few values of <span class="math inline">\(\lambda\)</span> and see what the surfaces look like. Here <span class="math inline">\(\lambda _{*} =1\)</span> solves the dual problem.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-3-2-vertical-shifts.svg" class="img-fluid figure-img" alt="The constraint surface and its highest admissible shift at three multipliers"></p>
+<figcaption><strong>Figure 3.3.2. Vertical shifts for the example from Section 3.1.</strong> The blue curve is <span class="math inline">\(f\)</span>. The dashed and solid orange curves are <span class="math inline">\(S_\lambda\)</span> and <span class="math inline">\(B_\lambda\)</span>, respectively. The arrow shows how far <span class="math inline">\(S_\lambda\)</span> can move up before touching <span class="math inline">\(f\)</span>. The vertical shift is largest at <span class="math inline">\(\lambda _{*} =1\)</span>.</figcaption>
+</figure>
+</div>
+</section>
+<section id="example-2-three-constraints" class="level4">
+<h4 data-anchor-id="example-2-three-constraints">Example 2: Three Constraints</h4>
+<p>Now let’s consider a problem with more interesting constraints. We keep <span class="math inline">\(f(x)=x^2\)</span> and give <span class="math inline">\(\lambda\)</span> three components:</p>
+<p><span class="math display">\[
+g_1(x)=1-x,\qquad g_2(x)=x-2,\qquad
+g_3(x)=\tfrac12-2\lvert x-\tfrac32\rvert.
+\]</span></p>
+<p>The first two constraints restrict <span class="math inline">\(x\)</span> to <span class="math inline">\([1,2]\)</span>, and the third cuts out the middle. So <span class="math inline">\(\Omega=[1,\tfrac54]\cup[\tfrac74,2]\)</span> and <span class="math inline">\(p_*=1\)</span> at <span class="math inline">\(x=1\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-3-3-objective-and-constraints.svg" class="img-fluid figure-img" alt="The objective and three constraint functions on the same axes"></p>
+<figcaption><strong>Figure 3.3.3. Objective and three constraints.</strong> The green bands mark the feasible set. The blue dot marks the minimum <span class="math inline">\((1,1)\)</span>.</figcaption>
+</figure>
+</div>
+<p>We can pick <span class="math inline">\(\lambda\)</span>’s to compare <span class="math inline">\(g_1\)</span> and <span class="math inline">\(g_3\)</span> on their own, give all three constraints weight <span class="math inline">\(1\)</span> for fun, and look at the optimal <span class="math inline">\(\lambda_{*}=(2,0,0)\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-3-4-three-constraints.svg" class="img-fluid figure-img" alt="Vertical shifts for individual constraints, equal weights, and the dual optimum"></p>
+<figcaption><strong>Figure 3.3.4. Vertical shifts with three constraints.</strong> The top panels show <span class="math inline">\(S_\lambda=-g_1\)</span> and <span class="math inline">\(S_\lambda=-g_3\)</span>, using their colors and line styles from Figure 3.3.3. The lower-left panel combines all three, <span class="math inline">\(S_\lambda=-(g_1+g_2+g_3)\)</span>. In each panel, the solid curve of the same color is <span class="math inline">\(B_\lambda\)</span>, and the arrow shows the shift <span class="math inline">\(q(\lambda)\)</span>. The lower-right panel shows the optimal shift.</figcaption>
+</figure>
+</div>
+</section>
+<section id="notes" class="level4">
+<h4 data-anchor-id="notes">Notes</h4>
+<p>This interpretation as surfaces with springs was inspired by the illustration and description of <a href="https://en.wikipedia.org/wiki/Fenchel%27s_duality_theorem">Fenchel’s Duality on Wikipedia</a>. There may be further connection but I am unsure.</p>
+<p>Also, I unfortunately don’t have a good geometric interpretation for why weak duality holds in this interpretation, but here is a proof of weak duality written in terms of <span class="math inline">\(S_{\lambda }\)</span> and <span class="math inline">\(B_{\lambda }\)</span> that might give insight.</p>
+<p><span class="math display">\[
+\begin{aligned}
+q_* &amp;= \sup_{\lambda\geq0} q(\lambda)\\
+&amp;\leq \sup_{\lambda\geq0}\inf_{x\in\Omega} S_{\lambda }(x) + q(\lambda ) \qquad \text{because } S_{\lambda }(x) \geq 0\text{ for }x \in \Omega \\
+&amp;= \sup_{\lambda\geq0}\inf_{x\in\Omega} B_\lambda(x) \\
+&amp;\leq \sup_{\lambda\geq0}\inf_{x\in\Omega} f(x) \\
+&amp;= p_*.
+\end{aligned}
+\]</span></p>
+</section>
+</section>
+<section id="numerical-experiments" class="level3">
+<h3 data-anchor-id="numerical-experiments">3.4 Numerical Experiments</h3>
+<p>In this section, we will show an example of solving the dual problem with an iterative method instead of choosing <span class="math inline">\(\lambda\)</span>’s by hand.</p>
+<p>We’ll use the scalar example from Section 3.1, where we already know the largest shift is <span class="math inline">\(q_*=\tfrac34\)</span> at <span class="math inline">\(\lambda_*=1\)</span>.</p>
+<p>The algorithm we’ll use is called <em>projected subgradient ascent</em>. At iteration <span class="math inline">\(k\)</span>, we have <span class="math inline">\(\lambda_k\)</span>. To evaluate <span class="math inline">\(q(\lambda_k)\)</span>, we minimize <span class="math inline">\(\mathcal L(x,\lambda_k)\)</span> over <span class="math inline">\(x\)</span> analytically.</p>
+<p>Call a minimizer <span class="math inline">\(x_k\)</span>. In the springy-surfaces picture, <span class="math inline">\(x_k\)</span> is where <span class="math inline">\(B_{\lambda_k}\)</span> touches <span class="math inline">\(f\)</span>. In the dual projection, fixing that same <span class="math inline">\(x_k\)</span> gives a line with slope <span class="math inline">\(g(x_k)\)</span>. Figure 3.4.1 shows these two views at iteration <span class="math inline">\(3\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-4-1-supergradient.svg" class="img-fluid figure-img" alt="A contact point and its corresponding line in the dual projection"></p>
+<figcaption><strong>Figure 3.4.1. One contact point in two views.</strong> On the left, <span class="math inline">\(B_{\lambda_3}\)</span> touches <span class="math inline">\(f\)</span> at <span class="math inline">\(x_3\)</span>. On the right, the orange line keeps <span class="math inline">\(x_3\)</span> fixed and varies <span class="math inline">\(\lambda\)</span>. It stays above <span class="math inline">\(q\)</span> and touches it at <span class="math inline">\(\lambda_3\)</span>.</figcaption>
+</figure>
+</div>
+<p>The right panel shows the inequality</p>
+<p><span class="math display">\[
+q(\lambda)\leq \mathcal L(x_k,\lambda)
+=q(\lambda_k)+(\lambda-\lambda_k)g(x_k).
+\]</span></p>
+<p>The slope of a line like this is called a supergradient. We can use it in place of a gradient where <span class="math inline">\(q(\lambda )\)</span> is not differentiable. Otherwise the method is very similar to gradient ascent.</p>
+<p>To choose the next multiplier, add a positive multiple of the slope <span class="math inline">\(g(x_k)\)</span> to <span class="math inline">\(\lambda_k\)</span>. We use <span class="math inline">\(0.5/\sqrt{k+1}\)</span> as the step-size factor, which decreases as <span class="math inline">\(k\)</span> grows. If the resulting multiplier is negative, we use 0:</p>
+<p><span class="math display">\[
+\lambda_{k+1}=\max\left\{0,\lambda_k+\frac{0.5}{\sqrt{k+1}}g(x_k)\right\}.
+\]</span></p>
+<p>We start at <span class="math inline">\(\lambda_0=0\)</span>. For the first update, <span class="math inline">\(\mathcal L(x,0)=x^2\)</span>, so <span class="math inline">\(x_0=0\)</span>. Since <span class="math inline">\(g(0)=1\)</span>, the next multiplier is <span class="math inline">\(\lambda_1=0+0.5(1)=0.5\)</span>.</p>
+<p>Figures 3.4.2 and 3.4.3 show four snapshots from the run, at iterations <span class="math inline">\(3\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(5\)</span>, and <span class="math inline">\(99\)</span>.</p>
+<div class="iteration-figures">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="subgradient-iterates.svg" class="img-fluid figure-img" alt="Selected projected subgradient iterates on the dual lower envelope"></p>
+<figcaption><strong>Figure 3.4.2. Iterates in the dual projection.</strong> The blue dots show <span class="math inline">\((\lambda_k,q(\lambda_k))\)</span>. The two emphasized lines are the ones for <span class="math inline">\(x_3\)</span> and <span class="math inline">\(x_4\)</span>. Their slopes determine the directions of the next two updates.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fig-3-4-3-subgradient-surfaces.svg" class="img-fluid figure-img" alt="The same four iterates drawn as shifted constraint surfaces"></p>
+<figcaption><strong>Figure 3.4.3. The same iterates in decision space.</strong> The dot marks <span class="math inline">\(x_k\)</span>, where <span class="math inline">\(B_{\lambda_k}\)</span> touches <span class="math inline">\(f\)</span>. The arrow shows the shift <span class="math inline">\(q(\lambda_k)\)</span> from <span class="math inline">\(S_{\lambda_k}\)</span> to <span class="math inline">\(B_{\lambda_k}\)</span>.</figcaption>
+</figure>
+</div>
+</div>
+<p>At iteration <span class="math inline">\(3\)</span>, the contact is at <span class="math inline">\(x_3&lt;1\)</span>, so <span class="math inline">\(g(x_3)&gt;0\)</span>. In the dual projection, the update moves the multiplier from <span class="math inline">\(\lambda_3\approx0.943\)</span> to <span class="math inline">\(\lambda_4\approx1.075\)</span>, crossing the peak at <span class="math inline">\(\lambda=1\)</span>. In the springy-surfaces picture, the contact moves from <span class="math inline">\(x_3&lt;1\)</span> to <span class="math inline">\(x_4&gt;1\)</span>. Now <span class="math inline">\(g(x_4)&lt;0\)</span>, so the next update moves the multiplier back to the left. The overshoot lowers the shift from about <span class="math inline">\(0.721\)</span> to <span class="math inline">\(0.624\)</span>. The best of the 100 iterates is <span class="math inline">\(q(\lambda_{99})\approx0.7427\)</span>, compared with <span class="math inline">\(q_*=\tfrac34\)</span>.</p>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 data-anchor-id="conclusion">4 Conclusion</h2>
+<p>In the dual projection, solving the dual problem means finding the highest point of the lower envelope. In the springy-surfaces picture, it means choosing the constraint surface that can be pushed up the farthest while staying below the objective. This second picture still fits on the same <span class="math inline">\(x\)</span>-axis when we add more constraints, since the multipliers only change how we combine the constraint curves.</p>
+</section>
+<section id="a-numerical-experiment-code" class="level2">
+<h2 data-anchor-id="a-numerical-experiment-code">A Numerical experiment code</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python numberLines"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="kw">def</span> constraint(x):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>    <span class="cf">return</span> np.where(x <span class="op">&lt;=</span> <span class="dv">1</span>, <span class="dv">1</span> <span class="op">-</span> x, <span class="dv">3</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> x))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a><span class="kw">def</span> scalar_dual_candidates(multiplier):</span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>    candidates <span class="op">=</span> np.array([<span class="bu">min</span>(multiplier <span class="op">/</span> <span class="dv">2</span>, <span class="dv">1</span>), <span class="bu">max</span>(<span class="dv">3</span> <span class="op">*</span> multiplier <span class="op">/</span> <span class="dv">2</span>, <span class="dv">1</span>)])</span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>    <span class="cf">return</span> candidates, candidates<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> multiplier <span class="op">*</span> constraint(candidates)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a><span class="kw">def</span> projected_subgradient_ascent(start<span class="op">=</span><span class="fl">0.0</span>, iterations<span class="op">=</span><span class="dv">100</span>):</span>
+<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>    multiplier <span class="op">=</span> start</span>
+<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>    history <span class="op">=</span> []</span>
+<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(iterations):</span>
+<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a>        candidates, values <span class="op">=</span> scalar_dual_candidates(multiplier)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a>        best <span class="op">=</span> values.argmin()</span>
+<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a>        x, q <span class="op">=</span> candidates[best], values[best]</span>
+<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a>        history.append((multiplier, x, q))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-label="18"></a>        step <span class="op">=</span> <span class="fl">0.5</span> <span class="op">/</span> np.sqrt(k <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-label="19"></a>        multiplier <span class="op">=</span> <span class="bu">max</span>(<span class="fl">0.0</span>, multiplier <span class="op">+</span> step <span class="op">*</span> constraint(x))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-label="20"></a>    <span class="cf">return</span> history</span>
+<span id="cb1-21"><a href="#cb1-21" aria-label="21"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-label="22"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a>    history <span class="op">=</span> projected_subgradient_ascent()</span>
+<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a>    <span class="bu">print</span>(<span class="st">" k    lambda_k        x_k  q(lambda_k)"</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a>    <span class="cf">for</span> k <span class="kw">in</span> (<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">99</span>):</span>
+<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a>        multiplier, x, q <span class="op">=</span> history[k]</span>
+<span id="cb1-27"><a href="#cb1-27" aria-label="27"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>k<span class="sc">:2d}</span><span class="ss">  </span><span class="sc">{</span>multiplier<span class="sc">:10.6f}</span><span class="ss"> </span><span class="sc">{</span>x<span class="sc">:10.6f}</span><span class="ss"> </span><span class="sc">{</span>q<span class="sc">:12.6f}</span><span class="ss">"</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-label="28"></a>    best <span class="op">=</span> <span class="bu">max</span>(<span class="bu">range</span>(<span class="bu">len</span>(history)), key<span class="op">=</span><span class="kw">lambda</span> k: history[k][<span class="dv">2</span>])</span>
+<span id="cb1-29"><a href="#cb1-29" aria-label="29"></a>    <span class="bu">print</span>(<span class="ss">f"Best: k=</span><span class="sc">{</span>best<span class="sc">}</span><span class="ss">, q=</span><span class="sc">{</span>history[best][<span class="dv">2</span>]<span class="sc">:.6f}</span><span class="ss">"</span>)</span></code></pre></div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
