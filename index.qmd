@@ -10,13 +10,48 @@ about:
       text: Github
       href: https://github.com/Ambrois
 listing:
-  contents:
-    - "projects/*/index.*"
-  sort: "date desc"
-  type: default
-  categories: true
-  sort-ui: false
-  filter-ui: false
+  - id: featured-list
+    contents:
+      - projects/blackholesim/index.qmd
+      - projects/lagrangian-duality/index.qmd
+    sort: false
+    type: default
+    fields: [image, title, subtitle, description, date, categories]
+    categories: true
+    sort-ui: false
+    filter-ui: false
+  - id: projects-list
+    contents:
+      - "projects/*/index.*"
+      - "!projects/blackholesim/index.qmd"
+      - "!projects/lagrangian-duality/index.qmd"
+    sort: "date desc"
+    type: default
+    fields: [image, title, subtitle, description, date, categories]
+    sort-ui: false
+    filter-ui: false
+include-after-body:
+  - text: |
+      <script>
+      // Use the individual category labels. Quarto's item metadata joins them with commas.
+      filterListingCategory = function (category) {
+        for (const listing of Object.values(window["quarto-listings"])) {
+          if (category === "") {
+            listing.filter();
+          } else {
+            listing.filter((item) =>
+              Array.from(item.elm.querySelectorAll(".listing-category"))
+                .some((label) => label.textContent.trim() === category)
+            );
+          }
+        }
+      };
+
+      // Quarto decodes the hash once when parsing and again when activating a category.
+      setCategoryHash = function (category) {
+        setHash({ category: encodeURIComponent(encodeURIComponent(category)) });
+      };
+      </script>
 
 ---
 
@@ -24,6 +59,12 @@ listing:
 
 I'm a master's student in Applied Math at UC Davis graduating in 2027. I recieved my bachelor's in Statistics from Cal Poly SLO.
 
+## Featured
+
+::: {#featured-list}
+:::
+
 ## Projects
 
-***
+::: {#projects-list}
+:::

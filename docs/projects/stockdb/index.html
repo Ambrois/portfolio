@@ -9,7 +9,7 @@
 <meta name="dcterms.date" content="2026-05-20">
 <meta name="description" content="Python, PostgreSQL, TimescaleDB, and R Shiny pipeline for collecting and visualizing minutely stock market data.">
 
-<title>Stock Database</title>
+<title>Stock Database (public dashboard down)</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -75,143 +75,36 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>
+  body:not(.theme-dark) .stockdb-images {
+    background-color: var(--light-bg);
+  }
+  body.fullcontent #quarto-document-content .stockdb-images p {
+    max-width: none;
+  }
+  .stockdb-images figure {
+    width: 100%;
+  }
+</style>
 
 
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-sidebar floating fullcontent quarto-light">
+<body class="fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title">Stock Database</h1>
-        </a>     
-    </div>
-  </nav>
-</header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Home</span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Projects</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../projects/lagrangian-duality/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Visualizing Lagrangian Duality</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../projects/stockdb/index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Stock Database</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../projects/blackholesim/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Black Hole Simulation</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../projects/bayesian/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bayesian Analysis</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../projects/visualizations/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Past Data Visualizations</span></a>
-  </div>
-</li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../../projects/senior_consulting/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Statistical Consulting</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../projects/senior_consulting/ibaby.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">IBaby</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../projects/senior_consulting/sustainability.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sustainability</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../projects/senior_consulting/mobility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Mobility</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../../projects/ml_experiments/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ML Experiments</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../projects/ml_experiments/skincancer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Skin Cancer</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../projects/ml_experiments/tunedlens.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tuned Lens</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-      </ul>
-  </li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block">Stock Database</h1>
+<h1 class="title">Stock Database (public dashboard down)</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Software</div>
   </div>
@@ -242,12 +135,32 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="overview" class="level2">
+<section id="overview" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>This project is an automated Python/PostgreSQL data pipeline and R Shiny dashboard for collecting, storing, and visualizing minute-level stock market data from Alpaca Markets.</p>
 <p>The database holds minutely price data for the S&amp;P 500 companies since January 2016, and updates (market) daily. It is hosted on a small local server, where the data is stored securely in a bubblewrapped hard-drive.</p>
 <p>The dashboard is minimal and designed for checking database health and data quality.</p>
-<p><a href="stockdb.ambrois.uk">View Dashboard</a> <em>The domain is .uk because they are especially cheap on cloudflare. I am based in the US.</em></p>
+<p><del><a href="stockdb.ambrois.uk">View Dashboard</a></del> <em>The domain is .uk only because they are especially cheap on cloudflare. I am based in the US.</em></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="candles.png" class="img-fluid figure-img" alt="Intraday AAPL candlestick chart."></p>
+<figcaption>AAPL candles displayed in dashboard.</figcaption>
+</figure>
+</div>
+<div class="column-screen-inset stockdb-images">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="dashboard.png" class="img-fluid figure-img" style="width:100.0%" alt="Stock View with AAPL, MSFT, and NVDA selected."></p>
+<figcaption>Stock data view.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="database-info.png" class="img-fluid figure-img" style="width:100.0%" alt="Database Info tab with status cards, row and symbol totals, storage metrics, and tables for chunks and missing values."></p>
+<figcaption>Database status view.</figcaption>
+</figure>
+</div>
+</div>
 <p><a href="https://github.com/Ambrois/stock-data-collection">View Repository</a></p>
 </section>
 <section id="future-work" class="level2">

@@ -1,12 +1,26 @@
 ---
-title: "Stock Database"
+title: "Stock Database (public dashboard down)"
 date: 2026-05-20
 description: "Python, PostgreSQL, TimescaleDB, and R Shiny pipeline for collecting and visualizing minutely stock market data."
 categories: ["Software"]
+sidebar: false
 image: candles.png
 format:
   html:
     theme: cosmo
+    include-in-header:
+      - text: |
+          <style>
+            body:not(.theme-dark) .stockdb-images {
+              background-color: var(--light-bg);
+            }
+            body.fullcontent #quarto-document-content .stockdb-images p {
+              max-width: none;
+            }
+            .stockdb-images figure {
+              width: 100%;
+            }
+          </style>
 ---
 
 ## Overview
@@ -17,7 +31,15 @@ The database holds minutely price data for the S&P 500 companies since January 2
 
 The dashboard is minimal and designed for checking database health and data quality. 
 
-[View Dashboard](stockdb.ambrois.uk) *The domain is .uk because they are especially cheap on cloudflare. I am based in the US.*
+~~[View Dashboard](stockdb.ambrois.uk)~~ *The domain is .uk only because they are especially cheap on cloudflare. I am based in the US.*
+
+![AAPL candles displayed in dashboard.](candles.png){fig-alt="Intraday AAPL candlestick chart."}
+
+::: {.column-screen-inset .stockdb-images}
+![Stock data view.](dashboard.png){width=100% fig-alt="Stock View with AAPL, MSFT, and NVDA selected."}
+
+![Database status view.](database-info.png){width=100% fig-alt="Database Info tab with status cards, row and symbol totals, storage metrics, and tables for chunks and missing values."}
+:::
 
 [View Repository](https://github.com/Ambrois/stock-data-collection)
 

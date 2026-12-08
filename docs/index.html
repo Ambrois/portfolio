@@ -77,20 +77,48 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-featured-list .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-author','listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-title','listing-subtitle','listing-description','listing-date','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
       searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description","listing-categories"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-featured-list'] = new List('listing-featured-list', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-projects-list .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-image','listing-title','listing-subtitle','listing-description','listing-date','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description","listing-categories"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-projects-list'] = new List('listing-projects-list', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -264,7 +292,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(7)</span></div><div class="category" data-category="TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw=">Math, Stats &amp; ML <span class="quarto-category-count">(5)</span></div><div class="category" data-category="U29mdHdhcmU=">Software <span class="quarto-category-count">(2)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(8)</span></div><div class="category" data-category="TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw=">Math, Stats &amp; ML <span class="quarto-category-count">(5)</span></div><div class="category" data-category="U29mdHdhcmU=">Software <span class="quarto-category-count">(2)</span></div></div></div>
 <!-- main -->
 <div class="quarto-about-solana column-body">
   <div class="about-entity">
@@ -290,64 +318,11 @@ window.Quarto = {
 <h4 data-anchor-id="hello">Hello,</h4>
 <p>I’m a master’s student in Applied Math at UC Davis graduating in 2027. I recieved my bachelor’s in Statistics from Cal Poly SLO.</p>
 </section>
-<section id="projects" class="level2">
-<h2 data-anchor-id="projects">Projects</h2>
-<hr>
-
-
-</section>
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
+<section id="featured" class="level2">
+<h2 data-anchor-id="featured">Featured</h2>
+<div id="listing-featured-list" class="quarto-listing quarto-listing-container-default">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw=" data-listing-date-sort="1796544000000" data-listing-file-modified-sort="1796713822297" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2518">
-<div class="thumbnail"><a href="./projects/lagrangian-duality/index.html" class="no-external">
-<img loading="lazy" src="./projects/lagrangian-duality/lagrangian-surface.svg" class="thumbnail-image">
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./projects/lagrangian-duality/index.html" class="no-external">Visualizing the Lagrangian Dual Problem</a>
-</h3>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw='); return false;">Math, Stats &amp; ML</div>
-</div>
-<div class="delink listing-description"><a href="./projects/lagrangian-duality/index.html" class="no-external">
-<p>A geometric study of the Lagrangian dual problem in constrained optimization.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./projects/lagrangian-duality/index.html" class="no-external">
-<div class="listing-date">
-Dec 6, 2026
-</div>
-<div class="listing-author">
-Matthew Huang
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="1" data-categories="U29mdHdhcmU=" data-listing-date-sort="1779260400000" data-listing-file-modified-sort="1796713822320" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="100">
-<div class="thumbnail"><a href="./projects/stockdb/index.html" class="no-external">
-<img loading="lazy" src="./projects/stockdb/candles.png" class="thumbnail-image">
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./projects/stockdb/index.html" class="no-external">Stock Database</a>
-</h3>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('U29mdHdhcmU='); return false;">Software</div>
-</div>
-<div class="delink listing-description"><a href="./projects/stockdb/index.html" class="no-external">
-<p>Python, PostgreSQL, TimescaleDB, and R Shiny pipeline for collecting and visualizing minutely stock market data.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./projects/stockdb/index.html" class="no-external">
-<div class="listing-date">
-May 20, 2026
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="2" data-categories="U29mdHdhcmU=" data-listing-date-sort="1764057600000" data-listing-file-modified-sort="1796713822293" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="488">
+<div class="quarto-post image-right" data-index="0" data-categories="U29mdHdhcmU=" data-listing-date-sort="1764057600000" data-listing-file-modified-sort="1796717918349" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="617">
 <div class="thumbnail"><a href="./projects/blackholesim/index.html" class="no-external">
 <img loading="lazy" src="./projects/blackholesim/recent_screenshot.png" class="thumbnail-image">
 </a></div>
@@ -355,6 +330,9 @@ May 20, 2026
 <h3 class="no-anchor listing-title">
 <a href="./projects/blackholesim/index.html" class="no-external">Black Hole Simulation</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./projects/blackholesim/index.html" class="no-external"></a>
+</div>
 <div class="listing-categories">
 <div class="listing-category" onclick="window.quartoListingCategory('U29mdHdhcmU='); return false;">Software</div>
 </div>
@@ -370,7 +348,85 @@ Nov 25, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw=" data-listing-date-sort="1748934000000" data-listing-file-modified-sort="1796713822285" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1809">
+<div class="quarto-post image-right" data-index="1" data-categories="TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw=" data-listing-date-sort="1796544000000" data-listing-file-modified-sort="1796720523903" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2543">
+<div class="thumbnail"><a href="./projects/lagrangian-duality/index.html" class="no-external">
+<img loading="lazy" src="./projects/lagrangian-duality/figures/fig-3-1-6-dual-projection.svg" class="thumbnail-image">
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./projects/lagrangian-duality/index.html" class="no-external">Visualizing the Lagrangian Dual Problem</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./projects/lagrangian-duality/index.html" class="no-external"></a>
+</div>
+<div class="listing-categories">
+<div class="listing-category" onclick="window.quartoListingCategory('TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw='); return false;">Math, Stats &amp; ML</div>
+</div>
+<div class="delink listing-description"><a href="./projects/lagrangian-duality/index.html" class="no-external">
+<p>A geometric study of the Lagrangian dual problem in constrained optimization.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./projects/lagrangian-duality/index.html" class="no-external">
+<div class="listing-date">
+Dec 6, 2026
+</div>
+</a>
+</div>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+</section>
+<section id="projects" class="level2">
+<h2 data-anchor-id="projects">Projects</h2>
+<div id="listing-projects-list" class="quarto-listing quarto-listing-container-default">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0" data-listing-file-modified-sort="1796720525533">
+<div class="thumbnail"><a href="./projects/lagrangian-duality/index.html" class="no-external">
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./projects/lagrangian-duality/index.html" class="no-external"></a>
+</h3>
+<div class="listing-subtitle">
+<a href="./projects/lagrangian-duality/index.html" class="no-external"></a>
+</div>
+<div class="delink listing-description"><a href="./projects/lagrangian-duality/index.html" class="no-external">
+</a></div>
+</div>
+<div class="metadata">
+<a href="./projects/lagrangian-duality/index.html" class="no-external">
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="U29mdHdhcmU=" data-listing-date-sort="1779260400000" data-listing-file-modified-sort="1796720136754" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="141">
+<div class="thumbnail"><a href="./projects/stockdb/index.html" class="no-external">
+<img loading="lazy" src="./projects/stockdb/candles.png" class="thumbnail-image">
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./projects/stockdb/index.html" class="no-external">Stock Database (public dashboard down)</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./projects/stockdb/index.html" class="no-external"></a>
+</div>
+<div class="listing-categories">
+<div class="listing-category" onclick="window.quartoListingCategory('U29mdHdhcmU='); return false;">Software</div>
+</div>
+<div class="delink listing-description"><a href="./projects/stockdb/index.html" class="no-external">
+<p>Python, PostgreSQL, TimescaleDB, and R Shiny pipeline for collecting and visualizing minutely stock market data.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./projects/stockdb/index.html" class="no-external">
+<div class="listing-date">
+May 20, 2026
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="2" data-categories="TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw=" data-listing-date-sort="1748934000000" data-listing-file-modified-sort="1796713822285" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1809">
 <div class="thumbnail"><a href="./projects/bayesian/index.html" class="no-external">
 <p class="card-img-top"><img loading='lazy' src="projects/bayesian/index_files/figure-html/unnamed-chunk-4-1.png"  class="thumbnail-image card-img"/></p>
 </a></div>
@@ -378,6 +434,9 @@ Nov 25, 2025
 <h3 class="no-anchor listing-title">
 <a href="./projects/bayesian/index.html" class="no-external">Analysis of Bayesian Model Misspecification</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./projects/bayesian/index.html" class="no-external"></a>
+</div>
 <div class="listing-categories">
 <div class="listing-category" onclick="window.quartoListingCategory('TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw='); return false;">Math, Stats &amp; ML</div>
 </div>
@@ -393,7 +452,7 @@ Jun 3, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw=" data-listing-date-sort="1746860400000" data-listing-file-modified-sort="1796713822324" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1352">
+<div class="quarto-post image-right" data-index="3" data-categories="TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw=" data-listing-date-sort="1746860400000" data-listing-file-modified-sort="1796713822324" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1352">
 <div class="thumbnail"><a href="./projects/visualizations/index.html" class="no-external">
 <p class="card-img-top"><img loading='lazy' src="projects/visualizations/pics/everest-vis.png"  class="thumbnail-image card-img"/></p>
 </a></div>
@@ -401,6 +460,9 @@ Jun 3, 2025
 <h3 class="no-anchor listing-title">
 <a href="./projects/visualizations/index.html" class="no-external">Past Data Visualizations</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./projects/visualizations/index.html" class="no-external"></a>
+</div>
 <div class="listing-categories">
 <div class="listing-category" onclick="window.quartoListingCategory('TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw='); return false;">Math, Stats &amp; ML</div>
 </div>
@@ -416,7 +478,7 @@ May 10, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw=" data-listing-date-sort="1746082800000" data-listing-file-modified-sort="1796713822311" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="91">
+<div class="quarto-post image-right" data-index="4" data-categories="TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw=" data-listing-date-sort="1746082800000" data-listing-file-modified-sort="1796713822311" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="91">
 <div class="thumbnail"><a href="./projects/senior_consulting/index.html" class="no-external">
 <img loading="lazy" src="./projects/senior_consulting/consulting-thumbnail.png" class="thumbnail-image">
 </a></div>
@@ -424,6 +486,9 @@ May 10, 2025
 <h3 class="no-anchor listing-title">
 <a href="./projects/senior_consulting/index.html" class="no-external">Statistical Consulting Senior Projects</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./projects/senior_consulting/index.html" class="no-external"></a>
+</div>
 <div class="listing-categories">
 <div class="listing-category" onclick="window.quartoListingCategory('TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw='); return false;">Math, Stats &amp; ML</div>
 </div>
@@ -439,7 +504,7 @@ May 1, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw=" data-listing-date-sort="1725001200000" data-listing-file-modified-sort="1796713822304" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="40">
+<div class="quarto-post image-right" data-index="5" data-categories="TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw=" data-listing-date-sort="1725001200000" data-listing-file-modified-sort="1796713822304" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="40">
 <div class="thumbnail"><a href="./projects/ml_experiments/index.html" class="no-external">
 <img loading="lazy" src="./projects/ml_experiments/ml-experiments-thumbnail.png" class="thumbnail-image">
 </a></div>
@@ -447,6 +512,9 @@ May 1, 2025
 <h3 class="no-anchor listing-title">
 <a href="./projects/ml_experiments/index.html" class="no-external">Machine Learning Experiments</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./projects/ml_experiments/index.html" class="no-external"></a>
+</div>
 <div class="listing-categories">
 <div class="listing-category" onclick="window.quartoListingCategory('TWF0aCUyQyUyMFN0YXRzJTIwJTI2JTIwTUw='); return false;">Math, Stats &amp; ML</div>
 </div>
@@ -464,7 +532,11 @@ Aug 30, 2024
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
-</div></main></div>
+</div>
+
+
+</section>
+</main></div>
     </div>
   </div>
 </div>
@@ -863,6 +935,26 @@ Aug 30, 2024
   });
   </script>
 </div> <!-- /content -->
+<script>
+// Use the individual category labels. Quarto's item metadata joins them with commas.
+filterListingCategory = function (category) {
+  for (const listing of Object.values(window["quarto-listings"])) {
+    if (category === "") {
+      listing.filter();
+    } else {
+      listing.filter((item) =>
+        Array.from(item.elm.querySelectorAll(".listing-category"))
+          .some((label) => label.textContent.trim() === category)
+      );
+    }
+  }
+};
+
+// Quarto decodes the hash once when parsing and again when activating a category.
+setCategoryHash = function (category) {
+  setHash({ category: encodeURIComponent(encodeURIComponent(category)) });
+};
+</script>
 
 
 

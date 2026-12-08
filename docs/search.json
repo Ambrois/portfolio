@@ -18,7 +18,7 @@
     "href": "projects/blackholesim/index.html",
     "title": "Black Hole Simulation",
     "section": "",
-    "text": "This is a real-time black hole renderer I built from scratch with C++, SFML, and GLSL.\nHow it works on a high level: every pixel is treated like a ray of light, which is stepped through curve spacetime by numerically integrating the appropriate equations. Depending on where the ray ends up (background stars or the accretion disk), that pixel gets its final color. Rays are processed in parallel.\nWhat I built:\n\nA custom GLSL ray-marching setup\nRK4 integration with adaptive step sizing\nC++ with SFML rendering pipeline\nA lot of performance tuning and so so much shader debugging\n\nMain goal was learning low-level graphics and numerical simulation in a hands-on way, and this is by no means a very scientifically accurate model. The black hole is not to scale, as the equation I used was dimensionless and the accretion ring coloring was decided by a random inner temperature that made it look cool.\nView Repository",
+    "text": "This is a simple black hole renderer, made lovingly by hand in my free time.\nHow it works on a high level: In real life, light moves from light sources into your eyes or camera. In ray marching (which this project uses to create its visuals), light moves in the opposite direction. It is shot out from a simulated camera and reaches a light source, which determines what the camera sees at a particular point. Usually, light moves in a straight line through space. But that is no longer accurate near large gravity sources like a black hole. So we approximate the curved trajectories of light by solving the appropriate equations.\nWhat I built:\n\nA ray-marcher in GLSL, a shader language similar to C.\nRK4 integration with adaptive step sizing, a method for approximating the light trajectories (called “null geodesics”)\nA rendering pipeline in C++, using SFML, a very minimal visualization package.\n\nThe main goal of the project was to gain some exposure to low-level graphics, numerical simulation, and interesting physics.\nThis project simulates the simplest kind of black hole, modeled by the “Schwarzschild solution”. This was actually the first discovered (or at least published) solution to Einstein’s equations of general relativity.\nSome physical inaccuracies and artistic liberties of the simulation are: the black hole is not to scale, the accretion ring (glowing disk) colors were decided by an arbitrary temperature that making it look cool, and we ignore the Doppler effect for light.\nView Repository",
     "crumbs": [
       "Projects",
       "Black Hole Simulation"
@@ -231,7 +231,17 @@
     "href": "index.html#projects",
     "title": "Matthew Huang",
     "section": "Projects",
-    "text": "Projects",
+    "text": "Projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nStock Database (public dashboard down)\n\n\n\n\n\nSoftware\n\n\nPython, PostgreSQL, TimescaleDB, and R Shiny pipeline for collecting and visualizing minutely stock market data.\n\n\n\n\n\nMay 20, 2026\n\n\n\n\n\n\n\n\n\n\nAnalysis of Bayesian Model Misspecification\n\n\n\n\n\nMath, Stats & ML\n\n\nComparing Bayesian predictive distributions under examples of model misspecification.\n\n\n\n\n\nJun 3, 2025\n\n\n\n\n\n\n\n\n\n\nPast Data Visualizations\n\n\n\n\n\nMath, Stats & ML\n\n\nA collection of miscellaneous R GGPlot plots.\n\n\n\n\n\nMay 10, 2025\n\n\n\n\n\n\n\n\n\n\nStatistical Consulting Senior Projects\n\n\n\n\n\nMath, Stats & ML\n\n\nA collection of applied statistical case studies.\n\n\n\n\n\nMay 1, 2025\n\n\n\n\n\n\n\n\n\n\nMachine Learning Experiments\n\n\n\n\n\nMath, Stats & ML\n\n\nA collection of machine learning experiments and projects.\n\n\n\n\n\nAug 30, 2024\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#featured",
+    "href": "index.html#featured",
+    "title": "Matthew Huang",
+    "section": "Featured",
+    "text": "Featured\n\n\n\n\n\n\n\n\nBlack Hole Simulation\n\n\n\n\n\nSoftware\n\n\nSchwarzschild black hole raymarcher from scratch using C++, SFML, and GLSL.\n\n\n\n\n\nNov 25, 2025\n\n\n\n\n\n\n\n\n\n\nVisualizing the Lagrangian Dual Problem\n\n\n\n\n\nMath, Stats & ML\n\n\nA geometric study of the Lagrangian dual problem in constrained optimization.\n\n\n\n\n\nDec 6, 2026\n\n\n\n\n\nNo matching items",
     "crumbs": [
       "Home"
     ]
@@ -302,9 +312,9 @@
   {
     "objectID": "projects/stockdb/index.html",
     "href": "projects/stockdb/index.html",
-    "title": "Stock Database",
+    "title": "Stock Database (public dashboard down)",
     "section": "",
-    "text": "This project is an automated Python/PostgreSQL data pipeline and R Shiny dashboard for collecting, storing, and visualizing minute-level stock market data from Alpaca Markets.\nThe database holds minutely price data for the S&P 500 companies since January 2016, and updates (market) daily. It is hosted on a small local server, where the data is stored securely in a bubblewrapped hard-drive.\nThe dashboard is minimal and designed for checking database health and data quality.\nView Dashboard The domain is .uk because they are especially cheap on cloudflare. I am based in the US.\nView Repository",
+    "text": "This project is an automated Python/PostgreSQL data pipeline and R Shiny dashboard for collecting, storing, and visualizing minute-level stock market data from Alpaca Markets.\nThe database holds minutely price data for the S&P 500 companies since January 2016, and updates (market) daily. It is hosted on a small local server, where the data is stored securely in a bubblewrapped hard-drive.\nThe dashboard is minimal and designed for checking database health and data quality.\nView Dashboard The domain is .uk only because they are especially cheap on cloudflare. I am based in the US.\n\n\n\nAAPL candles displayed in dashboard.\n\n\n\n\n\n\nStock data view.\n\n\n\n\n\nDatabase status view.\n\n\n\nView Repository",
     "crumbs": [
       "Projects",
       "Stock Database"
@@ -320,7 +330,7 @@
   {
     "objectID": "projects/stockdb/index.html#future-work",
     "href": "projects/stockdb/index.html#future-work",
-    "title": "Stock Database",
+    "title": "Stock Database (public dashboard down)",
     "section": "Future work:",
     "text": "Future work:\n\nAdd websocket ingestion.\nAdd options data.",
     "crumbs": [
@@ -338,9 +348,9 @@
   {
     "objectID": "projects/stockdb/index.html#overview",
     "href": "projects/stockdb/index.html#overview",
-    "title": "Stock Database",
+    "title": "Stock Database (public dashboard down)",
     "section": "",
-    "text": "This project is an automated Python/PostgreSQL data pipeline and R Shiny dashboard for collecting, storing, and visualizing minute-level stock market data from Alpaca Markets.\nThe database holds minutely price data for the S&P 500 companies since January 2016, and updates (market) daily. It is hosted on a small local server, where the data is stored securely in a bubblewrapped hard-drive.\nThe dashboard is minimal and designed for checking database health and data quality.\nView Dashboard The domain is .uk because they are especially cheap on cloudflare. I am based in the US.\nView Repository",
+    "text": "This project is an automated Python/PostgreSQL data pipeline and R Shiny dashboard for collecting, storing, and visualizing minute-level stock market data from Alpaca Markets.\nThe database holds minutely price data for the S&P 500 companies since January 2016, and updates (market) daily. It is hosted on a small local server, where the data is stored securely in a bubblewrapped hard-drive.\nThe dashboard is minimal and designed for checking database health and data quality.\nView Dashboard The domain is .uk only because they are especially cheap on cloudflare. I am based in the US.\n\n\n\nAAPL candles displayed in dashboard.\n\n\n\n\n\n\nStock data view.\n\n\n\n\n\nDatabase status view.\n\n\n\nView Repository",
     "crumbs": [
       "Projects",
       "Stock Database"
@@ -373,7 +383,7 @@
     "href": "projects/blackholesim/index.html#overview",
     "title": "Black Hole Simulation",
     "section": "",
-    "text": "This is a real-time black hole renderer I built from scratch with C++, SFML, and GLSL.\nHow it works on a high level: every pixel is treated like a ray of light, which is stepped through curve spacetime by numerically integrating the appropriate equations. Depending on where the ray ends up (background stars or the accretion disk), that pixel gets its final color. Rays are processed in parallel.\nWhat I built:\n\nA custom GLSL ray-marching setup\nRK4 integration with adaptive step sizing\nC++ with SFML rendering pipeline\nA lot of performance tuning and so so much shader debugging\n\nMain goal was learning low-level graphics and numerical simulation in a hands-on way, and this is by no means a very scientifically accurate model. The black hole is not to scale, as the equation I used was dimensionless and the accretion ring coloring was decided by a random inner temperature that made it look cool.\nView Repository",
+    "text": "This is a simple black hole renderer, made lovingly by hand in my free time.\nHow it works on a high level: In real life, light moves from light sources into your eyes or camera. In ray marching (which this project uses to create its visuals), light moves in the opposite direction. It is shot out from a simulated camera and reaches a light source, which determines what the camera sees at a particular point. Usually, light moves in a straight line through space. But that is no longer accurate near large gravity sources like a black hole. So we approximate the curved trajectories of light by solving the appropriate equations.\nWhat I built:\n\nA ray-marcher in GLSL, a shader language similar to C.\nRK4 integration with adaptive step sizing, a method for approximating the light trajectories (called “null geodesics”)\nA rendering pipeline in C++, using SFML, a very minimal visualization package.\n\nThe main goal of the project was to gain some exposure to low-level graphics, numerical simulation, and interesting physics.\nThis project simulates the simplest kind of black hole, modeled by the “Schwarzschild solution”. This was actually the first discovered (or at least published) solution to Einstein’s equations of general relativity.\nSome physical inaccuracies and artistic liberties of the simulation are: the black hole is not to scale, the accretion ring (glowing disk) colors were decided by an arbitrary temperature that making it look cool, and we ignore the Doppler effect for light.\nView Repository",
     "crumbs": [
       "Projects",
       "Black Hole Simulation"
@@ -384,7 +394,7 @@
     "href": "projects/lagrangian-duality/index.html",
     "title": "Visualizing the Lagrangian Dual Problem",
     "section": "",
-    "text": "The Lagrangian dual problem is very interesting and useful, but defined very abstractly. What does it look like?\nWe start by looking at an example where we can draw the Lagrangian as a surface in three dimensions and visualize the primal and dual problems as projections of that surface.\nThen we introduce a different geometric interpretation that generalizes better to multiple constraints. In this picture, solving the dual problem means finding a constraint surface that can be pushed up the farthest while staying below the objective.\nFinally, we run projected subgradient ascent on an example to solve the dual problem and observe how iterates move using the geometric interpretations introduced.",
+    "text": "This report was my final project for a graduate numerical optimization class (MAT258) at UC\\(~\\)Davis. The targeted accessibility is for students in the class.",
     "crumbs": [
       "Projects",
       "Visualizing Lagrangian Duality"
@@ -394,8 +404,8 @@
     "objectID": "projects/lagrangian-duality/index.html#intro",
     "href": "projects/lagrangian-duality/index.html#intro",
     "title": "Visualizing the Lagrangian Dual Problem",
-    "section": "",
-    "text": "The Lagrangian dual problem is very interesting and useful, but defined very abstractly. What does it look like?\nWe start by looking at an example where we can draw the Lagrangian as a surface in three dimensions and visualize the primal and dual problems as projections of that surface.\nThen we introduce a different geometric interpretation that generalizes better to multiple constraints. In this picture, solving the dual problem means finding a constraint surface that can be pushed up the farthest while staying below the objective.\nFinally, we run projected subgradient ascent on an example to solve the dual problem and observe how iterates move using the geometric interpretations introduced.",
+    "section": "1 Intro",
+    "text": "1 Intro\nThe Lagrangian dual problem is very interesting and useful, but defined very abstractly. What does it look like?\nWe start by looking at an example where we can draw the Lagrangian as a surface in three dimensions and visualize the primal and dual problems as projections of that surface.\nThen we introduce a different geometric interpretation that generalizes better to multiple constraints. In this picture, solving the dual problem means finding a constraint surface that can be pushed up the farthest while staying below the objective.\nFinally, we run projected subgradient ascent on an example to solve the dual problem and observe how iterates move using the geometric interpretations introduced.",
     "crumbs": [
       "Projects",
       "Visualizing Lagrangian Duality"
@@ -451,6 +461,61 @@
     "title": "Visualizing the Lagrangian Dual Problem",
     "section": "2 Review and analysis of the (Lagrangian) dual problem",
     "text": "2 Review and analysis of the (Lagrangian) dual problem\nWe consider minimization with inequality constraints on the decision space \\(X=\\mathbb{R}^{n}\\) and constraint space \\(Y=\\mathbb{R}^{m}\\). We’ll use the infimum to keep the analysis general. It equals the minimum whenever the minimum is attained.\n\\[\n\\begin{aligned}\n\\inf_{x \\in \\Omega } f(x) &\\qquad \\text{w/ }\\ \\Omega :=\\{ x \\in X | g(x)\\leq 0 \\}\n\\end{aligned}\n\\]\nWe can also create an equivalent problem using the Lagrangian,\n\\[\n\\begin{aligned}\n\\inf_{x \\in \\Omega } f(x) = \\inf_{x \\in X} \\sup_{\\lambda \\in Y,\\ \\lambda \\geq0} \\big[f(x) + \\lambda ^{T}g(x)\\big].\n\\end{aligned}\n\\]\nHere is why it’s equivalent: If \\(x\\in\\Omega\\), then \\(\\sup_{\\lambda\\geq 0}\\lambda^\\top g(x)=0\\) by taking \\(\\lambda=0\\). If \\(x \\notin \\Omega\\), sending the multiplier of any violated constraint to \\(+\\infty\\) makes the supremum \\(+\\infty\\). So the outer infimum reduces to \\(\\inf_{x\\in\\Omega}f(x)\\).\n\n\n\nFigure 2.1. Primal equivalence. Both formulations attain their minimum at \\(x=1\\).\n\n\nNow, if we flip the inf and sup, we get the max–min problem, known as the Lagrangian dual problem.\n\\[\n\\begin{aligned}\n& \\inf_{x \\in X} \\sup_{\\lambda \\geq 0} \\big[f(x) + \\lambda ^{T}g(x)\\big] \\qquad \\qquad \\longleftarrow \\text{call this } \\ p_{*}  \\\\\n& \\quad \\downarrow\\text{flip} \\\\\n& \\sup_{\\lambda \\geq 0} \\inf_{x \\in X} \\big[f(x) + \\lambda ^{T}g(x)\\big] \\qquad \\qquad \\longleftarrow \\text{ call this }\\ q_{*}\n\\end{aligned}\n\\]\nThe dual problem is useful because of weak duality, which means that the solution to the dual problem \\(q_{*}\\) is always less than or equal to the solution of the primal problem \\(p_{*}\\).\nHere is a proof:\n\\[\n\\begin{aligned}\nq_{*} &= \\sup_{\\lambda \\geq 0} \\inf_{x \\in X} \\big[f(x) + \\lambda ^{T}g(x)\\big] \\\\\n&\\leq \\sup_{\\lambda \\geq 0} \\inf_{x \\in \\Omega } \\big[f(x) + \\lambda ^{T}g(x)\\big] \\\\\n\\quad &\\leq \\sup_{\\lambda \\geq 0} \\inf_{x \\in \\Omega } f(x) \\qquad \\text{because }x \\in \\Omega  \\implies \\lambda ^{T}g(x)\\leq 0 \\\\\n&= \\inf_{x \\in \\Omega } f(x)  \\qquad \\text{because the }\\lambda \\text{ is no longer present}\\\\\n&= p_{*}.\n\\end{aligned}\n\\]\nAnother interesting way to show this:\n\\[\n\\begin{aligned}\nq_{*} &= \\sup_{\\lambda  \\geq 0} \\inf_{x \\in X} \\mathcal{L}(x,\\lambda ) \\\\\n&\\leq \\sup_{\\lambda  \\geq 0} \\inf_{x \\in X}  \\sup_{\\mu \\geq 0} \\mathcal{L}(x,\\mu ) \\qquad \\text{because }\\inf_{x} \\mathcal{L}(x,\\lambda ) \\leq \\inf_{x} \\sup_{\\mu } \\mathcal{L}(x,\\mu )  \\\\\n&= \\inf_{x \\in X} \\sup_{\\mu \\geq 0} \\mathcal{L}(x,\\mu ) \\qquad \\text{because }\\lambda \\text{ is dropped} \\\\\n&= p_{*}.\n\\end{aligned}\n\\]",
+    "crumbs": [
+      "Projects",
+      "Visualizing Lagrangian Duality"
+    ]
+  },
+  {
+    "objectID": "projects/lagrangian-duality/index.html#intro-to-the-intro",
+    "href": "projects/lagrangian-duality/index.html#intro-to-the-intro",
+    "title": "Visualizing the Lagrangian Dual Problem",
+    "section": "",
+    "text": "This report was written as the final project for the graduate numerical optimization class (MAT258) at UC Davis. It is meant to be accessible to fellow students in the class.",
+    "crumbs": [
+      "Projects",
+      "Visualizing Lagrangian Duality"
+    ]
+  },
+  {
+    "objectID": "projects/blackholesim/index.html#progress-log",
+    "href": "projects/blackholesim/index.html#progress-log",
+    "title": "Black Hole Simulation",
+    "section": "Progress Log",
+    "text": "Progress Log\n\n\n\nOctober 18, 2025\n\n\n\nDrew a circle!\nLearned the very basics of C++, SFML, and GLSL.\n\n\n\n\n\nOctober 21, 2025\n\n\n\nBuilt basic euclidean raymarching engine.\nMore of learning how to program in C++.\n\n\n\n\n\nNovember 4, 2025\n\n\n\nDerived the null geodesic equations in 2D via Lagrangian, here I learned the basics of general relativity.\nImplemented RK4 for numerically solving said equations.\n\n\n\n\n\nNovember 15, 2025\n\n\n\nImplementing RK4 for the null geodesic equations in 3D.\nParallelized everything via fragment shader, which was quite difficult, as debugging information could only be encoded through pixel color. I’ve since learned that I should have used a compute shader and passed to a simple fragment shader, which would have been easier to debug and manage.\n\n\n\n\n\nNovember 17, 2025\n\n\n\nAdded adaptive step sizing and other optimizations\nFixed object edge rendering for arbitrary step size\nAdded prettier colors and a grid to see how spacetime curves, and it’s very clearly showing gravitational lensing\n\n\n\n\n\nNovember 22, 2025\n\n\n\n\n\nNovember 25, 2025\n\n\n\nAdded background stars\nMade disk color more realistic: calculate temperature -&gt; approximate black body radiation -&gt; color\nMore realistic disk sizing, note that the photon ring is now visible! I’m not sure what that very thin ring inside the photon ring is, and it might be a bug, but that’s for future me to figure out.",
+    "crumbs": [
+      "Projects",
+      "Black Hole Simulation"
+    ]
+  },
+  {
+    "objectID": "projects/blackholesim/index.html#intro",
+    "href": "projects/blackholesim/index.html#intro",
+    "title": "Black Hole Simulation",
+    "section": "",
+    "text": "This is a simple black hole renderer, made lovingly by hand in my free time.\nHow it works on a high level: In real life, light moves from light sources into your eyes or camera. In ray marching (which this project uses to create its visuals), light moves in the opposite direction. It is shot out from a simulated camera and reaches a light source, which determines what the camera sees at a particular point. Usually, light moves in a straight line through space. But that is no longer accurate near large gravity sources like a black hole. So we approximate the curved trajectories of light by solving the appropriate equations.\nWhat I built:\n\nA ray-marcher in GLSL, a shader language similar to C.\nRK4 integration with adaptive step sizing, a method for approximating the light trajectories (called “null geodesics”)\nA rendering pipeline in C++, using SFML, a very minimal visualization package.\n\nThe main goal of the project was to gain some exposure to low-level graphics, numerical simulation, and interesting physics.\nThis project simulates the simplest kind of black hole, modeled by the “Schwarzschild solution”. This was actually the first discovered (or at least published) solution to Einstein’s equations of general relativity.\nSome physical inaccuracies and artistic liberties of the simulation are: the black hole is not to scale, the accretion ring (glowing disk) colors were decided by an arbitrary temperature that making it look cool, and we ignore the Doppler effect for light.\nView Repository",
+    "crumbs": [
+      "Projects",
+      "Black Hole Simulation"
+    ]
+  },
+  {
+    "objectID": "projects/blackholesim/index.html#potential-future-work",
+    "href": "projects/blackholesim/index.html#potential-future-work",
+    "title": "Black Hole Simulation",
+    "section": "Potential future work:",
+    "text": "Potential future work:\n\nA more detailed writeup of the equation derivations and algorithm details is in process.\nThe center of the bh has trouble rendering bc parameterizing with phi, I’ll try to minimize this by adjusting the dynamic step size to account for starting angle\nIf you move, the camera turns slightly on its own, because I’ve yet to implement parallel transport of the camera directions, but this is in progress.\nAccretion disk adjustments:\n\nCould use better boundary detection.\nIts shape should be flared out a little for more realism.\nCould add doppler effect coloring.",
+    "crumbs": [
+      "Projects",
+      "Black Hole Simulation"
+    ]
+  },
+  {
+    "objectID": "projects/lagrangian-duality/index.html#background",
+    "href": "projects/lagrangian-duality/index.html#background",
+    "title": "Visualizing the Lagrangian Dual Problem",
+    "section": "",
+    "text": "This report was my final project for a graduate numerical optimization class (MAT258) at UC\\(~\\)Davis. The targeted accessibility is for students in the class.",
     "crumbs": [
       "Projects",
       "Visualizing Lagrangian Duality"

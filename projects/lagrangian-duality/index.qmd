@@ -3,8 +3,8 @@ title: "Visualizing the Lagrangian Dual Problem"
 date: 2026-12-06
 description: "A geometric study of the Lagrangian dual problem in constrained optimization."
 categories: ["Math, Stats & ML"]
-image: lagrangian-surface.svg
-author: Matthew Huang
+image: figures/fig-3-1-6-dual-projection.svg
+author: "Matthew Huang"
 toc: true
 toc-title: Contents
 toc-depth: 3
@@ -22,9 +22,9 @@ format:
     code-copy: false
 ---
 
-## 0 Intro to the intro
+## 0 Background
 
-This report was written as the final project for the graduate numerical optimization class (MAT258) at UC Davis. It is meant to be accessible to fellow students in the class.
+This report was my final project for a graduate numerical optimization class (MAT258) at UC$~$Davis. The targeted accessibility is for students in the class.
 
 ## 1 Intro
 

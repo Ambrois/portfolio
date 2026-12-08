@@ -9,68 +9,77 @@ format:
     theme: darkly
 body-classes: theme-dark
 ---
-## Overview
+## Intro
 
- This is a real-time black hole renderer I built from scratch with C++, SFML, and GLSL.
+ This is a simple black hole renderer, made lovingly by hand in my free time.
 
-  How it works on a high level: every pixel is treated like a ray of light, which is stepped through curve spacetime by numerically integrating the appropriate equations. Depending on where the ray ends up (background stars or the accretion disk), that pixel gets its final color. Rays are processed in parallel.
+  How it works on a high level: In real life, light moves from light sources into your eyes or camera. In ray marching (which this project uses to create its visuals), light moves in the opposite direction. It is shot out from a simulated camera and reaches a light source, which determines what the camera sees at a particular point. Usually, light moves in a straight line through space. But that is no longer accurate near large gravity sources like a black hole. So we approximate the curved trajectories of light by solving the appropriate equations.
 
   What I built:
 
-  - A custom GLSL ray-marching setup
-  - RK4 integration with adaptive step sizing
-  - C++ with SFML rendering pipeline
-  - A lot of performance tuning and so so much shader debugging
+  - A ray-marcher in GLSL, a shader language similar to C.
+  - RK4 integration with adaptive step sizing, a method for approximating the light trajectories (called "null geodesics")
+  - A rendering pipeline in C++, using SFML, a very minimal visualization package.
 
-  Main goal was learning low-level graphics and numerical simulation in a hands-on way, and this is by no means a very scientifically accurate model. The black hole is not to scale, as the equation I used was dimensionless and the accretion ring coloring was decided by a random inner temperature that made it look cool.
+  The main goal of the project was to gain some exposure to low-level graphics, numerical simulation, and interesting physics.
+
+  This project simulates the simplest kind of black hole, modeled by the "Schwarzschild solution". This was actually the first discovered (or at least published) solution to Einstein's equations of general relativity. 
+
+  Some physical inaccuracies and artistic liberties of the simulation are: the black hole is not to scale, the accretion ring (glowing disk) colors were decided by an arbitrary temperature that making it look cool, and we ignore the Doppler effect for light.
 
 
 [View Repository](https://github.com/Ambrois/Black-Hole-Sim)
 
-## Screenshots
+## Progress Log
 
-> The resolution is low, but these were run on a mid-tier laptop from 2017 without a dedicated GPU.
 
-![Most Recent Screenshot](screenshots/2025-11-22.png)
-![Most Recent Screenshot](screenshots/2025-11-25.png)
-
-- Added background stars
-- Made disk color more realistic: calculate temperature -> approximate black body radiation -> color
-- More realistic disk sizing, note that the photon ring is now visible! I'm not sure what that very thin ring inside the photon ring is, and it might be a bug, but that's for future me to figure out.
-
-***
-![Older Screenshot](screenshots/2025-11-17.png)
-- Added adaptive step sizing and other optimizations
-- Fixed object edge rendering for arbitrary step size
-- Added prettier colors and a grid to see how spacetime curves, and it's very clearly showing gravitational lensing
-
-***
-![Older Screenshot](screenshots/2025-11-15.png)
-
-- Implementing RK4 for the null geodesic equations in 3D.
-- Parallelized everything via fragment shader, which was quite difficult, as debugging information could only be encoded through pixel color. I've since learned that I should have used a compute shader and passed to a simple fragment shader, which would have been easier to debug and manage.
-
-***
-![Older Screenshot](screenshots/2025-11-04.png)
-
-- Derived the null geodesic equations in 2D via Lagrangian, here I learned the basics of general relativity.
-- Implemented RK4 for numerically solving said equations.
-
-***
-![Older Screenshot](screenshots/2025-10-21.png)
-
-- Built basic euclidean raymarching engine. 
-- More of learning how to program in C++.
-
-***
-![Older Screenshot](screenshots/2025-10-18.png)
+![October 18, 2025](screenshots/2025-10-18.png){fig-alt="Black hole simulation screenshot from October 18, 2025"}
 
 - Drew a circle!
 - Learned the very basics of C++, SFML, and GLSL.
 
 ***
 
-## Future work:
+![October 21, 2025](screenshots/2025-10-21.png){fig-alt="Black hole simulation screenshot from October 21, 2025"}
+
+- Built basic euclidean raymarching engine.
+- More of learning how to program in C++.
+
+***
+
+![November 4, 2025](screenshots/2025-11-04.png){fig-alt="Black hole simulation screenshot from November 4, 2025"}
+
+- Derived the null geodesic equations in 2D via Lagrangian, here I learned the basics of general relativity.
+- Implemented RK4 for numerically solving said equations.
+
+***
+
+![November 15, 2025](screenshots/2025-11-15.png){fig-alt="Black hole simulation screenshot from November 15, 2025"}
+
+- Implementing RK4 for the null geodesic equations in 3D.
+- Parallelized everything via fragment shader, which was quite difficult, as debugging information could only be encoded through pixel color. I've since learned that I should have used a compute shader and passed to a simple fragment shader, which would have been easier to debug and manage.
+
+***
+
+![November 17, 2025](screenshots/2025-11-17.png){fig-alt="Black hole simulation screenshot from November 17, 2025"}
+
+- Added adaptive step sizing and other optimizations
+- Fixed object edge rendering for arbitrary step size
+- Added prettier colors and a grid to see how spacetime curves, and it's very clearly showing gravitational lensing
+
+***
+
+![November 22, 2025](screenshots/2025-11-22.png){fig-alt="Black hole simulation screenshot from November 22, 2025"}
+
+![November 25, 2025](screenshots/2025-11-25.png){fig-alt="Black hole simulation screenshot from November 25, 2025"}
+
+- Added background stars
+- Made disk color more realistic: calculate temperature -> approximate black body radiation -> color
+- More realistic disk sizing, note that the photon ring is now visible! I'm not sure what that very thin ring inside the photon ring is, and it might be a bug, but that's for future me to figure out.
+
+***
+
+## Potential future work:
 - A more detailed writeup of the equation derivations and algorithm details is in process.
 - The center of the bh has trouble rendering bc parameterizing with phi, I'll try to minimize this by adjusting the dynamic step size to account for starting angle
 - If you move, the camera turns slightly on its own, because I've yet to implement parallel transport of the camera directions, but this is in progress.
