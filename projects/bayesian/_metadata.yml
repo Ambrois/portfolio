@@ -1,0 +1,4 @@
+format:
+  html:
+    body-classes: latex-report
+    css: ../lagrangian-duality/report.css
